@@ -35,9 +35,9 @@ Build artifacts (`.next/`, `out/`, `.vercel/`) are git-ignored — never edit th
 
 ## Content Conventions (load-bearing — read before touching copy)
 
-`data/content.ts` is the single source of truth and is drawn **verbatim from a verified `profile.md`** (last verified 2026-06-20). These are anti-fabrication guards, not style preferences:
+`data/content.ts` is the single source of truth. Its facts were last re-measured on **2026-11-28**, and each number in `data/content.ts` carries a comment saying what it counts. These are anti-fabrication guards, not style preferences:
 
-- **Never edit metrics** (LOC, commit counts, npm versions, dates) without re-verifying against `profile.md`. Numbers here are real and cited.
+- **Never edit metrics** (LOC, commit counts, npm versions, dates) without re-measuring them and updating the comment that says what they count. Numbers here are real and cited.
 - **SWE-bench numbers must always render with their `qualifier` string.** `components/ui/MetricBadge.tsx` enforces this structurally — never surface `sonnet`/`kimiQwen` values without the qualifier caveat.
 - **`agent-afk` is described as a "runtime/harness" — NEVER "framework".** This is the canonical wording.
 - **Experience entries carry a `status` flag** (`'current'` | `'past'`) that drives verb tense in `Timeline`. Atlas Digital is `'past'` — never render it as current.

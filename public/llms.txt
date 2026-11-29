@@ -1,22 +1,37 @@
 # Griffin Long
 
-> A self-taught AI engineer who went from line cook to shipping production agent systems.
+> I use autonomous AI agents to build things I couldn't build alone.
 
-I taught myself to build with AI while working as a line cook and taking college classes. In March 2025 I founded GRAIsol, and in the months since have shipped an open-source agent runtime (agent-afk), a 369K-LOC AI GTM-automation platform (AgentGRAI), and 9 published open-source packages. I build and direct the AI agent tooling that lets one person ship at team scale.
+College dropout, self-taught, dad. I learned to build with AI while working as a line cook. In March 2025 I founded GRAIsol, and since then have shipped an open-source agent runtime (agent-afk), a native macOS terminal (Goblin Portal), 13 open-source projects, and fixes merged into other people's projects. I build and direct the agent tooling that lets one person take real shots at things they couldn't build alone, and then I check the work.
+
+Facts on this page were last measured on 2026-11-28.
 
 ## Projects
 
-- [agent-afk](https://agentafk.com): open-source TypeScript agentic coding-agent runtime/harness (~308K LOC, 408 npm versions, Apache-2.0)
-- [AgentGRAI](https://graisol.com): Modular Next.js / React AI lead-intelligence and outbound platform with multi-stage enrichment, async queue architecture, Gmail outbound engine, and AI SDR layer (~369K LOC)
-- [ElevenLabs Voice MCP](https://github.com/griffinwork40): MCP server for ElevenLabs voice synthesis (23 tools)
-- [ClickUp MCP](https://github.com/griffinwork40): MCP server for ClickUp task management (19 tools)
-- [Cursor Agent MCP](https://github.com/griffinwork40): MCP server for Cursor Agent with SSE on Vercel (40 merged PRs)
-- [gadscli](https://github.com/griffinwork40): Async Rust CLI for the Google Ads API, published to npm
+- [agent-afk](https://agentafk.com): open-source TypeScript agentic coding-agent runtime/harness (~396K source LOC excluding tests, 1,600+ npm versions, 3,300+ merged PRs, Apache-2.0)
+- [Goblin Portal](https://goblinportal.app): native macOS terminal in Swift 6 / AppKit with no AI features by design (44 releases, built-in editor, Source Control panel, Metal rendering)
+- [outlook-cli](https://github.com/griffinwork40/outlook-cli): TypeScript CLI for Outlook mail over the Microsoft Graph API, published to npm
+- [substack-cli](https://github.com/griffinwork40/substack-cli): Python CLI wrapping Substack's unofficial API with write-safety gates (74 commands)
+- [writ-ts](https://github.com/griffinwork40/writ-ts): independent TypeScript implementation of the Writ protocol (spec v0.1 verifier and executor)
+- [AgentGRAI](https://graisol.com): Next.js / React AI lead-intelligence and outbound platform (~369K LOC); earlier work
+- [ElevenLabs Voice MCP](https://github.com/griffinwork40/elevenlabs-voice-agent-mcp): MCP server for ElevenLabs voice synthesis (23 tools)
+- [ClickUp MCP](https://github.com/griffinwork40/clickup-mcp): MCP server for ClickUp task management (19 tools)
+- [Cursor Agent MCP](https://github.com/griffinwork40/cursor-agent-mcp): MCP server for Cursor Agent with SSE on Vercel (40 merged PRs)
+- [gadscli](https://github.com/griffinwork40/gadscli): async Rust CLI for the Google Ads API, published to npm
+
+## Merged upstream
+
+- [mlx-vlm #2510](https://github.com/Neywa-Labs/mlx-vlm/pull/2510) and [#2527](https://github.com/Neywa-Labs/mlx-vlm/pull/2527): decode and quantized-math fixes for running models on Apple silicon
+- [inferay #15](https://github.com/raymondreaming/inferay/pull/15): adds agent-afk as a chat provider over the Agent Client Protocol
+- [writ-protocol #25](https://github.com/pete-builds/writ-protocol/pull/25): spec clarifications
+- [optimizationproblems #228](https://github.com/teorth/optimizationproblems/pull/228): records Lean-verified lower bounds for the Shannon capacity of C13, C15 and C19 (AI-assisted; small improvements using existing techniques)
 
 ## Links
 
 - [GitHub](https://github.com/griffinwork40)
 - [LinkedIn](https://linkedin.com/in/griffindev)
+- [Threads](https://www.threads.com/@griffinlong.dev)
+- [Substack](https://griffinlong.substack.com)
 - [agent-afk](https://agentafk.com)
 - [GRAIsol](https://graisol.com)
 

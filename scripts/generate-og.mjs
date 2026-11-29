@@ -12,8 +12,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 // Text comes verbatim from data/content.ts — no invented metrics.
 //   name:    "Griffin Long"
 //   title:   "Agentic AI Engineer · Technical Founder"
-//   tagline: "I don't out-type teams — I build and direct the AI agent
-//             tooling that lets one person ship at team scale."
+//   tagline: "I use autonomous AI agents to build
+//             things I couldn't build alone." (identity.hook)
 //   URLs:    agentafk.com · graisol.com
 // All text is rendered with the app's own fonts (Caveat/Kalam, see
 // app/layout.tsx) via satori, so the OG card matches the site instead of
@@ -49,7 +49,7 @@ const [
   stampText,
 ] = await Promise.all([
   renderText({
-    text: 'portfolio · 2025',
+    text: 'portfolio · 2026',
     fontFamily: 'Kalam',
     fontWeight: 400,
     fontSize: 18,
@@ -85,7 +85,7 @@ const [
     height: 44,
   }),
   renderText({
-    text: 'I don’t out-type teams — I build and direct the AI agent',
+    text: 'I use autonomous AI agents to build',
     fontFamily: 'Kalam',
     fontWeight: 400,
     fontSize: 22,
@@ -96,7 +96,7 @@ const [
     height: 32,
   }),
   renderText({
-    text: 'tooling that lets one person ship at team scale.',
+    text: "things I couldn't build alone.",
     fontFamily: 'Kalam',
     fontWeight: 400,
     fontSize: 22,
@@ -274,17 +274,25 @@ if (rendered) {
     const { default: sharp } = await import('sharp')
     await sharp(pngPath).webp({ quality: 85 }).toFile(webpPath)
     webpOk = true
-  } catch {
-    // sharp unavailable — try cwebp CLI
+  } catch (sharpErr) {
+    // Log instead of swallowing (issue #19), then try the cwebp CLI.
+    console.error('  ↳ sharp WebP conversion failed:', sharpErr)
     try {
       const r = spawnSync('cwebp', ['-q', '85', pngPath, '-o', webpPath], { stdio: 'inherit' })
-      if (!r.error && r.status === 0) webpOk = true
-    } catch { /* no cwebp either */ }
+      if (r.error) throw r.error
+      if (r.status !== 0) throw new Error(`cwebp exited ${r.status}`)
+      webpOk = true
+    } catch (cwebpErr) {
+      console.error('  ↳ cwebp WebP conversion failed:', cwebpErr)
+    }
   }
   if (webpOk) {
     console.log('✓ OG WebP written to public/og.webp')
   } else {
-    console.warn('⚠ WebP conversion skipped (no sharp or cwebp available)')
+    // public/og.webp is the primary OpenGraph image (siteMetadata.ogImage), so a
+    // missing WebP is a failure, not a warning.
+    console.error('✗ WebP conversion failed (no working sharp or cwebp); public/og.webp NOT regenerated')
+    process.exitCode = 1
   }
 } else {
   console.error(

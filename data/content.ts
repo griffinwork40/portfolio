@@ -1,6 +1,7 @@
 // data/content.ts — SINGLE SOURCE OF TRUTH
-// All content drawn verbatim from profile.md verified 2026-08-20.
-// NEVER edit metrics here without re-verifying against profile.md.
+// Facts re-verified 2026-11-28 by direct measurement (GitHub API, npm registry, source trees).
+// Every number below carries a comment saying what it counts. NEVER edit a metric without re-measuring it.
+// Voice lines come from Griffin's own published bios and posts (Threads, LinkedIn), not invented.
 
 // --- Named contracts for the plain content objects. `satisfies` verifies shape
 // without widening the `as const` literal types the components rely on.
@@ -64,22 +65,29 @@ export const identity = {
   agentAfkUrl: 'https://agentafk.com',
   graisolUrl: 'https://graisol.com',
   greeting: "Hey, I'm",
-  // Personal hook — grounded in profile.md (self-taught, line-cook origin).
-  hook: 'A self-taught AI engineer who went from line cook to shipping production agent systems.',
-  // Voice line, verbatim from profile.md Positioning Summary B.
-  tagline: "I don't out-type teams — I build and direct the AI agent tooling that lets one person ship at team scale.",
-  // Hero credibility stat — matches About/Experience contribution copy.
-  // Verified against GitHub GraphQL on 2026-07-14.
-  heroStat: '~13,000 GitHub contributions · 100+ repos',
+  // Personal hook: Griffin's LinkedIn headline, verbatim (read 2026-11-28).
+  hook: "I use autonomous AI agents to build things I couldn't build alone.",
+  // Voice line from his own LinkedIn post, one notch cleaner.
+  tagline: "I want to find out how much one curious person with a laptop can actually do. So far, I haven't found the ceiling.",
+  // Hero proof line. A closed date window, so it stays true even if nobody refreshes it.
+  // Counts PRs merged into griffinwork40/agent-afk with a merge date of 2026-08-20..2026-11-28 UTC (2,506)
+  // and those whose head branch starts with `afk/` (2,092), the default prefix of the runtime's
+  // managed-worktree tool. It counts branches, not authorship. Measured 2026-11-28 via the GitHub pulls API.
+  heroStat: '2,092 of 2,506 agent-afk PRs merged Aug 20 to Nov 28 came from agent worktree branches',
 } as const satisfies Identity
 
-// About — first-person story, drawn STRICTLY from profile.md (self-taught, line-cook
-// origin, GRAIsol founded Mar 2025). No invented personal details; metrics match profile.
+// About: first-person story. Personal details come only from what Griffin has published about
+// himself (line-cook origin, GRAIsol founded Mar 2025, and his Threads bio: "college dropout ...
+// self-taught hacker. dad."). The goblin factory paragraph is drawn from his own LinkedIn post.
+// NOTE: AboutSection highlights the first sentence, so paragraph 0 must keep its opening words.
+// Numbers: 24,382 GitHub contributions 2025-03-01..2026-11-28 (GraphQL contributionsCollection, includes
+// private); 1,646 agent-afk versions on npm; 13 public open-source projects on GitHub, 9 also on npm.
 export const about = {
   paragraphs: [
-    "I didn't take the traditional route into software. I taught myself to build with AI while working as a line cook and taking college classes — experimenting with ChatGPT on the side until it turned into something real.",
-    "In March 2025 I turned that into GRAIsol. In the ~15 months since, it's grown into roughly 13,000 GitHub contributions across 100+ repos: an open-source agent runtime (agent-afk), a 369K-LOC AI GTM-automation platform, and 12 published open-source packages.",
-    "The throughline: I don't out-type teams — I build and direct the AI agent tooling that lets one person ship at team scale. Same energy I brought to the kitchen — high tempo, reliable under pressure — now pointed at shipping software end to end.",
+    "I didn't take the traditional route into software. College dropout, self-taught, dad. I learned to build with AI while working as a line cook, experimenting with ChatGPT on the side until it turned into something real.",
+    "In March 2025 I turned that into GRAIsol. Since then it's grown into roughly 24,000 GitHub contributions across 100+ repos: an open-source agent runtime (agent-afk) with 1,600+ npm releases, a native macOS terminal (Goblin Portal), 13 open-source projects, and fixes merged into other people's.",
+    "These days I'm building myself an R&D department. I call it the goblin factory. I want to throw a half-formed idea at a computer and have it go figure out how to make it happen: do the research, get other agents involved, try things, and come back with something I can test. \"That would be sick\" is a perfectly good reason to start building something.",
+    "The throughline: I don't out-type teams. I build and direct the agent tooling that lets one person take real shots at things they couldn't build alone, and then I check the work. Same energy I brought to the kitchen: high tempo, reliable under pressure, now pointed at shipping software end to end.",
   ],
 } as const satisfies About
 
@@ -120,14 +128,19 @@ export const projects: readonly Project[] = [
     // CANONICAL: "open-source TypeScript agentic coding-agent runtime/harness" — never "framework"
     description: 'open-source TypeScript agentic coding-agent runtime/harness',
     url: 'https://agentafk.com',
+    // Measured 2026-11-28. These move daily, so they are floors, not exact counts.
+    //   source LOC: 396,313 lines of non-test .ts/.tsx under src/ on origin/main (tests add ~605K more)
+    //   npm versions: 1,646 on the registry
+    //   commits: 6,249 on main (GitHub commits API; the local checkout is shallow and undercounts)
+    //   merged PRs: 3,381 (GitHub search API, all time)
     metrics: [
-      { label: 'LOC', value: '~308K TS/TSX' },
-      { label: 'npm versions', value: '408' },
-      { label: 'commits', value: '1,542' },
-      { label: 'license', value: 'Apache-2.0' },
+      { label: 'source LOC', value: '~396K TS/TSX' },
+      { label: 'npm versions', value: '1,600+' },
+      { label: 'commits', value: '6,200+' },
+      { label: 'merged PRs', value: '3,300+' },
     ],
     // sweBenchResult attached separately — MetricBadge enforces qualifier display
-    tags: ['TypeScript', 'Node.js', 'MCP', 'Agentic AI'],
+    tags: ['TypeScript', 'Node.js', 'MCP', 'Agentic AI', 'Apache-2.0'],
     featured: true,
   },
   {
@@ -199,10 +212,12 @@ export const projects: readonly Project[] = [
     name: 'substack-cli',
     description: 'Full Python CLI wrapping Substack\'s unofficial API with write-safety gates and destructive-op guards',
     url: 'https://github.com/griffinwork40/substack-cli',
+    // Measured 2026-11-28 on the default branch: 6,764 non-test Python lines (incl. launcher),
+    // 687 `def test_` definitions, 74 Typer leaf commands.
     metrics: [
-      { label: 'LOC', value: '~7,142' },
-      { label: 'tests', value: '234' },
-      { label: 'commands', value: '50+' },
+      { label: 'LOC', value: '~6,760' },
+      { label: 'tests', value: '687' },
+      { label: 'commands', value: '74' },
     ],
     tags: ['Python', 'Substack API', 'CLI'],
     featured: true,
@@ -210,11 +225,17 @@ export const projects: readonly Project[] = [
   {
     id: 'goblin-portal',
     name: 'Goblin Portal',
-    description: 'Native macOS terminal in Swift 6 / AppKit — no Electron, no Xcode project — with a file-tree sidebar, 22-language syntax-highlighted editor, git status badges, split panes, shell integration, and 10 color themes gated by 345 contrast assertions',
+    // "No AI features" is the repo's own stated design constraint (README). "a fast, quiet window for
+    // agents to run in" is Griffin's wording from a LinkedIn post. Features confirmed in source on
+    // origin/main 2026-11-28. No language count: the editor maps 23 extension groups onto 8 families,
+    // so a single "N languages" figure would be arguable.
+    description: 'Native macOS terminal in Swift 6 / AppKit, with no Electron, no Xcode project, and no AI features by design: a fast, quiet window for agents to run in. File-tree sidebar with git status badges, a syntax-highlighted editor, a Source Control panel with side-by-side diffs, split panes, shell integration, a CLI, Metal rendering, and 10 color themes gated by 560 contrast assertions',
     url: 'https://goblinportal.app',
+    // Measured 2026-11-28: 205 .swift files under app/Sources/GoblinPortal on origin/main;
+    // 44 published GitHub releases (latest v1.27.1); 10 registered palettes.
     metrics: [
-      { label: 'source files', value: '91' },
-      { label: 'editor languages', value: '22' },
+      { label: 'source files', value: '205' },
+      { label: 'releases', value: '44' },
       { label: 'color themes', value: '10' },
     ],
     tags: ['Swift 6', 'AppKit', 'SwiftTerm', 'Metal'],
@@ -225,8 +246,9 @@ export const projects: readonly Project[] = [
     name: 'x-api-cli',
     description: 'Full TypeScript CLI for the X/Twitter API v2 with OAuth 1.0a, OAuth 2.0, and Bearer auth',
     url: 'https://github.com/griffinwork40/x-api-cli',
+    // Measured 2026-11-28: 3,961 non-test TypeScript source lines.
     metrics: [
-      { label: 'LOC', value: '~6,143' },
+      { label: 'source LOC', value: '~3,960' },
     ],
     tags: ['TypeScript', 'X API', 'CLI'],
     featured: false,
@@ -236,10 +258,37 @@ export const projects: readonly Project[] = [
     name: 'ga-cli',
     description: 'Python CLI for the Google Analytics 4 API covering properties, reports, acquisition, referrers, and trends',
     url: 'https://github.com/griffinwork40/ga-cli',
+    // Measured 2026-11-28: 660 Python source lines (launcher script excluded).
     metrics: [
-      { label: 'LOC', value: '~633' },
+      { label: 'LOC', value: '~660' },
     ],
     tags: ['Python', 'Google Analytics', 'CLI'],
+    featured: false,
+  },
+  {
+    id: 'outlook-cli',
+    name: 'outlook-cli',
+    description: 'TypeScript CLI for Outlook mail over the Microsoft Graph API, published to npm: read, search, send, reply, draft, and organize, with zero runtime dependencies and a dry-run on every mutating command',
+    url: 'https://github.com/griffinwork40/outlook-cli',
+    // Measured 2026-11-28: 21 registered top-level commands, 44 test files, npm 1.0.1.
+    metrics: [
+      { label: 'commands', value: '21' },
+      { label: 'test files', value: '44' },
+    ],
+    tags: ['TypeScript', 'Microsoft Graph', 'CLI'],
+    featured: false,
+  },
+  {
+    id: 'writ-ts',
+    name: 'writ-ts',
+    description: 'Independent TypeScript implementation of the Writ protocol for cross-vendor agent delegation (spec v0.1 verifier and executor), written from the specification alone by an AI coding agent under my direction',
+    url: 'https://github.com/griffinwork40/writ-ts',
+    // Measured 2026-11-28 from the repo: runs the upstream corpus of 213 verifier vectors and 22 executor scenarios.
+    metrics: [
+      { label: 'verifier vectors', value: '213' },
+      { label: 'scenarios', value: '22' },
+    ],
+    tags: ['TypeScript', 'Agent protocols'],
     featured: false,
   },
   {
@@ -252,7 +301,7 @@ export const projects: readonly Project[] = [
   {
     id: 'gadscli',
     name: 'gadscli',
-    description: 'Async Rust CLI for the Google Ads API, published to npm (npm-only)',
+    description: 'Async Rust CLI for the Google Ads API, published to npm',
     tags: ['Rust', 'Google Ads', 'npm'],
     featured: false,
   },
@@ -283,9 +332,10 @@ export function getProjectById(id: string): Project {
 
 export const skills = {
   languages: ['TypeScript', 'JavaScript', 'Python', 'Rust', 'Swift', 'SQL'],
-  frameworks: ['Node.js', 'Next.js', 'React', 'Astro', 'Fastify', 'Tailwind CSS'],
+  frameworks: ['Node.js', 'Next.js', 'React', 'Astro', 'Fastify', 'Tailwind CSS', 'AppKit'],
   aiAndAgents: [
     'agent-afk', 'Claude Agent SDK', 'OpenAI API', 'Model Context Protocol (MCP)',
+    'Agent Client Protocol (ACP)', 'Language Server Protocol (LSP)',
     'Agentic orchestration', 'Multi-agent systems', 'Prompt engineering',
     'LLM evals', 'Playwright automation', 'Local models (MLX, llama.cpp, Ollama, LM Studio)',
   ],
@@ -312,16 +362,20 @@ export type ExperienceEntry = {
 export const experience: readonly ExperienceEntry[] = [
   {
     id: 'capital-mischief',
-    role: 'Special Projects Engineer (Contract)',
+    // Griffin has no formal title here: he is a contractor doing a wide range of work (his words, 2026-11-28).
+    role: 'Contract Engineer',
     company: 'Capital Mischief / R360 / Charlie Garcia',
     location: 'Remote (Daytona Beach)',
     period: 'Jul 2026 – Present',
     status: 'current',
     bullets: [
-      'Built a daily editorial intelligence pipeline (~7,960 LOC Python, 3 packages) for a 22K-subscriber finance Substack (~$1.76M ARR): prep, editorial judgment, brief generation, essay drafting, publish verdicts, and post-hoc scorecards.',
+      // 6,545 non-test Python lines across cm_desk, cm_repurpose, cm_monitor (measured 2026-11-28).
+      // "Over 22,000 subscribers" is the publisher's own public wording. No revenue figures here.
+      'Built a daily editorial intelligence pipeline (~6,500 LOC Python across 3 packages, excluding tests) for a finance Substack with over 22,000 subscribers: prep, editorial judgment, brief generation, essay drafting, publish verdicts, and post-hoc scorecards.',
       'Designed deterministic anti-fabrication guards that drop any AI-drafted content whose facts, numbers, or named entities are not verbatim in the author\'s published words; human-in-the-loop approval required before anything ships.',
-      'Built and run 7 automated cron/daemon tasks delivering daily research briefs, analytics pulses, desk dashboards, and Monday team briefings to 3 Telegram channels.',
-      'Built a 4-panel HTML desk dashboard (fleet health, workflows, review queue, signal desk) with daily email delivery; packaged all systems as an agent-afk plugin with 100 test functions.',
+      // Task and channel counts removed: they could not be re-verified from one machine on 2026-11-28.
+      'Built and run the automated cron/daemon tasks that deliver daily research briefs, analytics pulses, desk dashboards, and Monday team briefings to the team\'s Telegram channels.',
+      'Built a 4-panel HTML desk dashboard (fleet health, workflows, review queue, signal desk) with daily email delivery; packaged all systems as an agent-afk plugin with 100+ test functions.',
     ],
   },
   {
@@ -333,12 +387,13 @@ export const experience: readonly ExperienceEntry[] = [
     period: 'Mar 2025 – Present',
     status: 'current',
     bullets: [
-      'Built and open-sourced agent-afk (agentafk.com), a TypeScript agentic coding-agent runtime/harness: ~308K LOC, 1,542 commits, 408 published npm versions, Apache-2.0.',
-      'Architected AgentGRAI, a modular Next.js / React AI lead-intelligence and outbound platform (~369K LOC, ~1,900 commits in ~5 months): multi-stage enrichment on async QStash queues with Redis-semaphore concurrency control.',
-      'Extended it with a Gmail outbound engine (multi-inbox rotation, AI sequences, open/click tracking, AI reply classification) and an AI SDR layer with ICP scoring and human-handoff routing.',
-      'Published 12 open-source packages across npm and GitHub: 7 MCP servers (ElevenLabs Voice – 23 tools, ClickUp – 19 tools, Cursor Agent – 40 merged PRs / SSE on Vercel, E2B, Twilio, Smartlead, GPT Image), plus agent-afk, gadscli, substack-cli, x-api-cli, and ga-cli.',
+      'Built and open-sourced agent-afk (agentafk.com), a TypeScript agentic coding-agent runtime/harness: ~396K source LOC, 6,200+ commits, 1,600+ published npm versions, Apache-2.0.',
+      'Built Goblin Portal (goblinportal.app), a native macOS terminal in Swift 6 / AppKit with no AI features by design: 44 releases, Metal rendering, a built-in editor, and a Source Control panel.',
+      'Landed fixes upstream in other people\'s projects (mlx-vlm, inferay, the Writ protocol spec) and published AI-assisted, machine-checked math results, including Lean-verified Shannon capacity lower bounds recorded in Terence Tao\'s optimization-problems repository via a merged PR.',
+      'Architected AgentGRAI, a modular Next.js / React AI lead-intelligence and outbound platform (~369K LOC, ~1,900 commits in ~5 months): multi-stage enrichment on async QStash queues, a Gmail outbound engine with AI reply classification, and an AI SDR layer with ICP scoring and human-handoff routing.',
+      'Published 13 open-source projects on GitHub, 9 of them also on npm: 7 MCP servers (ElevenLabs Voice – 23 tools, ClickUp – 19 tools, Cursor Agent – 40 merged PRs / SSE on Vercel, E2B, Twilio, Smartlead, GPT Image), plus agent-afk, gadscli, substack-cli, x-api-cli, ga-cli, and outlook-cli.',
       'Ran a one-person AI-leveraged studio delivering 30+ client and product builds.',
-      'Accumulated ~13,000 GitHub contributions across 100+ repos since Mar 2025.',
+      'Accumulated ~24,000 GitHub contributions across 100+ repos since Mar 2025.',
     ],
   },
   {
@@ -373,13 +428,16 @@ type NowItem = { readonly text: string; readonly link?: string }
 type Now = { readonly updated: string; readonly items: readonly NowItem[] }
 
 export const now = {
-  updated: 'Sep 2026',
+  updated: 'Nov 2026',
+  // Written the way Griffin posts: casual, lowercase. Facts as of 2026-11-28:
+  // agent-afk 6.x on npm with a median of 7 publishes per active day over the last 90 days;
+  // Goblin Portal latest release v1.27.1.
   items: [
-    { text: 'Building Goblin Portal, a native macOS terminal in Swift', link: 'https://goblinportal.app' },
-    { text: 'Shipping agent-afk releases weekly on npm', link: 'https://agentafk.com' },
-    { text: 'Engineering for Capital Mischief / Charlie Garcia', link: '#experience' },
-    { text: 'Writing The Goblin Files on Substack', link: 'https://griffinlong.substack.com' },
-    { text: 'Based in Daytona Beach, FL — remote-first' },
+    { text: 'shipping agent-afk v6, usually several npm releases a day', link: 'https://agentafk.com' },
+    { text: 'building Goblin Portal (v1.27), the terminal my agents run in', link: 'https://goblinportal.app' },
+    { text: 'contracting for Capital Mischief / Charlie Garcia', link: '#experience' },
+    { text: 'running the goblin factory: sending agents after things out of my depth, then checking what comes back', link: '#projects' },
+    { text: 'based in Daytona Beach, FL. remote-first' },
   ],
 } as const satisfies Now
 
@@ -396,7 +454,7 @@ export const contact = {
 
 export const siteMetadata = {
   title: 'Griffin Long — Agentic AI Engineer',
-  description: "I'm Griffin — a self-taught AI engineer who went from line cook to shipping production agent systems. I build the tooling that lets one person ship at team scale.",
+  description: "I'm Griffin. I use autonomous AI agents to build things I couldn't build alone: an open-source agent runtime, a native macOS terminal, and fixes merged into other people's projects.",
   url: 'https://griffinlong.dev',
   ogImage: '/og.webp',
   twitterHandle: undefined,
