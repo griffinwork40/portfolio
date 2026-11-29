@@ -4,18 +4,18 @@ import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import MetricBadge from '@/components/ui/MetricBadge'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { projects, sweBenchResult, getProjectById } from '@/data/content'
+import { projects, sweBenchResult, getProjectById, type Project } from '@/data/content'
 import { cn, staggerContainer, fadeUp } from '@/lib/utils'
 
 export default function ProjectsSection() {
   const prefersReduced = useReducedMotion()
-  const headliners = new Set(['agent-afk', 'agent-grai'])
+  const headliners = new Set(['agent-afk', 'goblin-portal'])
   const featuredOther = projects.filter((p) => p.featured && !headliners.has(p.id))
-  const mcpServers = projects.filter((p) => p.id.startsWith('mcp-'))
-  const other = projects.filter((p) => !p.featured && !p.id.startsWith('mcp-'))
+  const mcpServers = projects.filter((p) => p.category === 'mcp-server')
+  const other = projects.filter((p) => !p.featured && p.category !== 'mcp-server')
 
   const agentAfk = getProjectById('agent-afk')
-  const agentGrai = getProjectById('agent-grai')
+  const goblinPortal = getProjectById('goblin-portal')
 
   return (
     <section id="projects" className="section-padding px-4" aria-labelledby="projects-heading">
@@ -45,6 +45,12 @@ export default function ProjectsSection() {
               </div>
               {/* CANONICAL description — never "framework" */}
               <p className="text-muted text-sm">{agentAfk.description}</p>
+              {agentAfk.highlights && agentAfk.highlights.length > 0 && (
+                <p className="text-xs leading-snug text-muted">
+                  <span className="font-display text-base text-accent">recently shipped:</span>{' '}
+                  {agentAfk.highlights.join(' · ')}
+                </p>
+              )}
               <div className="grid grid-cols-2 gap-3">
                 {agentAfk.metrics!.map((m) => (
                   <div key={m.label} className="glass rounded-lg p-3">
@@ -69,23 +75,26 @@ export default function ProjectsSection() {
             </Card>
           </motion.div>
 
-          {/* AgentGRAI */}
+          {/* Goblin Portal — second headliner */}
           <motion.div variants={prefersReduced ? {} : fadeUp} className="h-full">
             <Card className="h-full flex flex-col gap-4 tilt-b">
               {/* D6: headliner title in Caveat display */}
-              <h3 className="font-display text-3xl font-bold leading-none text-foreground">AgentGRAI</h3>
-              <p className="text-muted text-sm">{agentGrai.description}</p>
-              {/* 3-col compact row on mobile; single stacked column at md+ (beside flagship) */}
-              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
-                {agentGrai.metrics!.map((m) => (
-                  <div key={m.label} className="glass rounded-lg p-2 sm:p-3">
-                    <p className="text-xs text-muted uppercase tracking-wider">{m.label}</p>
-                    <p className="whitespace-nowrap text-sm font-bold text-foreground sm:text-lg">{m.value}</p>
-                  </div>
-                ))}
-              </div>
+              <h3 className="font-display text-3xl font-bold leading-none text-foreground">{goblinPortal.name}</h3>
+              <ProjectLinks project={goblinPortal} className="-mt-2" />
+              <p className="text-muted text-sm leading-relaxed">{goblinPortal.description}</p>
+              {goblinPortal.metrics && goblinPortal.metrics.length > 0 && (
+                // 3-col compact row on mobile and desktop; values are short counts
+                <div className="grid grid-cols-3 gap-3">
+                  {goblinPortal.metrics.map((m) => (
+                    <div key={m.label} className="glass rounded-lg p-2 sm:p-3">
+                      <p className="text-xs text-muted uppercase tracking-wider">{m.label}</p>
+                      <p className="whitespace-nowrap text-sm font-bold text-foreground sm:text-lg">{m.value}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-wrap gap-2 mt-auto">
-                {agentGrai.tags.map((t) => (
+                {goblinPortal.tags.map((t) => (
                   <Badge key={t} variant="mono">{t}</Badge>
                 ))}
               </div>
@@ -119,6 +128,7 @@ export default function ProjectsSection() {
                   )}
                 </div>
                 <p className="text-sm text-muted">{p.description}</p>
+                {p.links && p.links.length > 0 && <ProjectLinks project={p} />}
                 {/* featuredOther keeps boxed chips (D7: only tail cards get marginalia) */}
                 {p.metrics && p.metrics.length > 0 && (
                   <div className="flex flex-wrap gap-2">
@@ -235,5 +245,27 @@ export default function ProjectsSection() {
         </motion.div>
       </div>
     </section>
+  )
+}
+
+// Extra project links (e.g. site + source). Each opens in a new tab with the
+// sr-only suffix used across the site.
+function ProjectLinks({ project, className }: { project: Project; className?: string }) {
+  if (!project.links || project.links.length === 0) return null
+  return (
+    <ul className={cn('flex flex-wrap gap-x-4', className)}>
+      {project.links.map((l) => (
+        <li key={l.href}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-xs text-accent hover:underline"
+          >
+            {l.label} ↗<span className="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

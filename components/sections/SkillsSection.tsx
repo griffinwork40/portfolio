@@ -21,7 +21,7 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="section-padding px-4" aria-labelledby="skills-heading">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading id="skills-heading" index="03" subtitle="The stack behind the projects above.">
+        <SectionHeading id="skills-heading" index="04" subtitle="The stack behind the projects above.">
           Tools I build with
         </SectionHeading>
         {/* D8: gap-8, md:even:mt-6 stagger */}

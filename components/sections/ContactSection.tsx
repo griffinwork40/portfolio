@@ -34,7 +34,7 @@ export default function ContactSection() {
     <section id="contact" className="section-padding px-4" aria-labelledby="contact-heading">
       {/* F9: max-w-4xl so the 4 secondary tiles render single-line at lg */}
       <div className="elevated-field max-w-4xl mx-auto text-center">
-        <SectionHeading id="contact-heading" index="06" centered>
+        <SectionHeading id="contact-heading" index="07" centered>
           Let’s talk
         </SectionHeading>
         <p className="text-center text-muted max-w-xl mx-auto -mt-6 mb-10 leading-relaxed">

@@ -20,3 +20,12 @@ export const staggerContainer: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
 }
+
+// Reduced-motion stand-in for fadeUp. The static export renders before
+// useReducedMotion() resolves, so elements ship with fadeUp's hidden state
+// (opacity 0). Swapping in an empty variants object after hydration leaves them
+// stuck invisible; this variant snaps them to visible with no movement instead.
+export const instantVisible: Variants = {
+  hidden: { opacity: 1, y: 0 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0 } },
+}

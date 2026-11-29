@@ -9,7 +9,7 @@ export default function ExperienceSection() {
       {/* D1: outer max-w-6xl rail; Timeline stays max-w-4xl, left-aligned */}
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl">
-          <SectionHeading id="experience-heading" index="04" subtitle="From founding GRAIsol to embedded contract work and independent consulting.">
+          <SectionHeading id="experience-heading" index="05" subtitle="From founding GRAIsol to embedded contract work and independent consulting.">
             Experience
           </SectionHeading>
         </div>

@@ -23,9 +23,9 @@ Gates: `pnpm lint && pnpm typecheck && pnpm test && pnpm build`. Vitest covers `
 | `app/layout.tsx` | Root layout: fonts (next/font), `<Metadata>`/OpenGraph, Header, Footer, SiteBackground, skip-link |
 | `app/page.tsx` | The single page — composes section components + `EarnedPath` transitions |
 | `app/globals.css` | Semantic design tokens (two-tier: `--palette-*` primitives → `--color-*` roles) + the hand-drawn design system (`.glass` paper cards, etc.) |
-| `components/sections/` | Page sections: Hero, About, Projects, Skills, Experience, Contact |
+| `components/sections/` | Page sections: Hero, About, Projects, DepthSection ("Out of my depth"), Skills, Experience, Now, Contact |
 | `components/layout/` | Header, Nav, Footer |
-| `components/ui/` | Reusable primitives: Card, MetricBadge, EarnedPath, Timeline, Polaroid, ContourField, SiteBackground, Button, Badge, AnimatedText, SectionHeading |
+| `components/ui/` | Reusable primitives: Card, MetricBadge, MishapStrip ("the agents are not perfect"), EarnedPath, Timeline, Polaroid, ContourField, SiteBackground, Button, Badge, AnimatedText, SectionHeading |
 | `data/content.ts` | **SINGLE SOURCE OF TRUTH** — all copy, metrics, projects, experience, links, site metadata |
 | `lib/utils.ts` | `cn()` (clsx + tailwind-merge) and shared Framer Motion variants (`fadeUp`, `fadeIn`, `staggerContainer`) |
 | `scripts/generate-og.mjs` | Builds a real raster OG PNG (sharp → rsvg → magick fallback chain) |
@@ -39,6 +39,7 @@ Build artifacts (`.next/`, `out/`, `.vercel/`) are git-ignored — never edit th
 
 - **Never edit metrics** (LOC, commit counts, npm versions, dates) without re-measuring them and updating the comment that says what they count. Numbers here are real and cited.
 - **SWE-bench numbers must always render with their `qualifier` string.** `components/ui/MetricBadge.tsx` enforces this structurally — never surface `sonnet`/`kimiQwen` values without the qualifier caveat.
+- **Research items in `depth` must always render with their `caveat`** (beside the claim, visible without interaction at every breakpoint). The `DepthItem` type makes `caveat` required for `kind: 'research'`, and `DepthSection` renders it under the summary.
 - **`agent-afk` is described as a "runtime/harness" — NEVER "framework".** This is the canonical wording.
 - **Experience entries carry a `status` flag** (`'current'` | `'past'`) that drives verb tense in `Timeline`. Atlas Digital is `'past'` — never render it as current.
 - Do not invent employers, titles, dates, metrics, or personal details. Copy is truthful and grounded.

@@ -6,6 +6,9 @@ import {
   projects,
   experience,
   siteMetadata,
+  depth,
+  mishaps,
+  type DepthItem,
 } from '@/data/content'
 
 // These tests enforce the anti-fabrication / content invariants that data/content.ts
@@ -78,7 +81,14 @@ describe('content: schema shape', () => {
   it('the two flagship projects are featured', () => {
     const featured = projects.filter((p) => p.featured).map((p) => p.id)
     expect(featured).toContain('agent-afk')
-    expect(featured).toContain('agent-grai')
+    expect(featured).toContain('goblin-portal')
+  })
+  it('every project link is absolute https', () => {
+    for (const p of projects) {
+      for (const l of p.links ?? []) {
+        expect(l.href, `${p.id} link ${l.label}`).toMatch(/^https:\/\//)
+      }
+    }
   })
 })
 
@@ -100,5 +110,57 @@ describe('content: identity / contact / site integrity', () => {
     expect(siteMetadata.title).toBeTruthy()
     expect(siteMetadata.description.length).toBeGreaterThan(20)
     expect(siteMetadata.ogImage).toMatch(/\.(png|svg|jpg|jpeg|webp)$/)
+  })
+})
+
+describe('content: depth items are grounded and research carries its caveat', () => {
+  const items: readonly DepthItem[] = depth.items
+
+  it('has a heading, a subtitle, and at least one item', () => {
+    expect(depth.heading).toBeTruthy()
+    expect(depth.subtitle).toBeTruthy()
+    expect(items.length).toBeGreaterThan(0)
+  })
+  it('every item has non-empty id/title/date/summary and at least one https link', () => {
+    for (const item of items) {
+      expect(item.id.trim(), 'id').toBeTruthy()
+      expect(item.title.trim(), `${item.id} title`).toBeTruthy()
+      expect(item.date.trim(), `${item.id} date`).toBeTruthy()
+      expect(item.summary.trim(), `${item.id} summary`).toBeTruthy()
+      expect(item.links.length, `${item.id} links`).toBeGreaterThan(0)
+      for (const l of item.links) {
+        expect(l.href, `${item.id} link ${l.label}`).toMatch(/^https:\/\//)
+      }
+    }
+  })
+  it('every research item has a substantial caveat', () => {
+    const research = items.filter((i) => i.kind === 'research')
+    expect(research.length).toBeGreaterThan(0)
+    for (const item of research) {
+      expect(item.caveat.trim().length, `${item.id} caveat`).toBeGreaterThan(20)
+    }
+  })
+  it('no item text contains "framework"', () => {
+    for (const item of items) {
+      const text = [item.title, item.summary, item.caveat ?? '', ...item.links.map((l) => l.label)]
+        .join(' ')
+        .toLowerCase()
+      expect(text, item.id).not.toContain('framework')
+    }
+  })
+  it('no item claims priority ("world first" / "first to")', () => {
+    for (const item of items) {
+      const text = `${item.title} ${item.summary}`.toLowerCase()
+      expect(text, item.id).not.toContain('world first')
+      expect(text, item.id).not.toContain('first to')
+    }
+  })
+})
+
+describe('content: mishaps', () => {
+  it('has at least one story and a non-empty closer', () => {
+    expect(mishaps.items.length).toBeGreaterThan(0)
+    for (const story of mishaps.items) expect(story.trim()).toBeTruthy()
+    expect(mishaps.closer.trim()).toBeTruthy()
   })
 })
