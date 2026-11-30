@@ -15,7 +15,7 @@ export default function NowSection() {
         <div className="max-w-3xl">
           <SectionHeading
             id="now-heading"
-            index="05"
+            index="06"
             subtitle={`Last updated ${now.updated}.`}
           >
             Right now
