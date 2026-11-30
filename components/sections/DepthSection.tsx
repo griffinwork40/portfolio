@@ -45,8 +45,15 @@ export default function DepthSection() {
                 <h3 className="font-display text-2xl font-bold leading-tight text-foreground">{item.title}</h3>
                 <p className="text-sm text-muted leading-relaxed">{item.summary}</p>
                 {/* The caveat sits directly under the claim, always rendered and
-                    visible at every breakpoint (same rule as MetricBadge's qualifier). */}
-                {item.caveat && (
+                    visible at every breakpoint (same rule as MetricBadge's qualifier).
+                    Research items carry a required caveat — render unconditionally so
+                    an empty string cannot silently suppress it. Upstream items carry an
+                    optional caveat — keep the truthiness guard. */}
+                {item.kind === 'research' ? (
+                  <p className="border-l-2 border-dashed border-divider pl-3 text-xs leading-snug text-muted">
+                    {item.caveat}
+                  </p>
+                ) : item.caveat && (
                   <p className="border-l-2 border-dashed border-divider pl-3 text-xs leading-snug text-muted">
                     {item.caveat}
                   </p>
