@@ -118,17 +118,12 @@ export default function ProjectsSection() {
           {featuredOther.map((p, i) => (
             <motion.div key={p.id} variants={prefersReduced ? {} : fadeUp}>
               <Card className={cn('h-full flex flex-col gap-3', i % 2 ? 'tilt-b' : 'tilt-a')}>
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col gap-1">
                   {/* D6: featuredOther title */}
                   <h3 className="font-display text-2xl font-bold leading-none text-foreground">{p.name}</h3>
-                  {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center -mr-2 -mt-2 text-xs text-accent hover:underline">
-                      ↗<span className="sr-only"> (opens in new tab)</span>
-                    </a>
-                  )}
+                  <ProjectLinks project={p} />
                 </div>
                 <p className="text-sm text-muted">{p.description}</p>
-                {p.links && p.links.length > 0 && <ProjectLinks project={p} />}
                 {/* featuredOther keeps boxed chips (D7: only tail cards get marginalia) */}
                 {p.metrics && p.metrics.length > 0 && (
                   <div className="flex flex-wrap gap-2">
@@ -209,14 +204,10 @@ export default function ProjectsSection() {
           {other.map((p, i) => (
             <motion.div key={p.id} variants={prefersReduced ? {} : fadeUp}>
               <Card className={cn('h-full flex flex-col gap-3', i % 2 ? 'tilt-b' : 'tilt-a')}>
-                <div className="flex items-start justify-between">
+                <div className="flex flex-col gap-1">
                   {/* D6: tail title */}
                   <h3 className="font-display text-2xl font-bold leading-none text-foreground">{p.name}</h3>
-                  {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center justify-center -mr-2 -mt-2 text-xs text-accent hover:underline">
-                      ↗<span className="sr-only"> (opens in new tab)</span>
-                    </a>
-                  )}
+                  <ProjectLinks project={p} />
                 </div>
                 <p className="text-sm text-muted">{p.description}</p>
                 {/* D7: tail cards — footer row: tags left, marginalia metrics right; all metrics rendered */}
@@ -250,11 +241,18 @@ export default function ProjectsSection() {
 
 // Extra project links (e.g. site + source). Each opens in a new tab with the
 // sr-only suffix used across the site.
+// Rule: render `links` when present; otherwise fall back to a single link from `url`.
 function ProjectLinks({ project, className }: { project: Project; className?: string }) {
-  if (!project.links || project.links.length === 0) return null
+  const items =
+    project.links && project.links.length > 0
+      ? project.links
+      : project.url
+        ? [{ label: project.url.replace(/^https?:\/\//, ''), href: project.url }]
+        : []
+  if (items.length === 0) return null
   return (
     <ul className={cn('flex flex-wrap gap-x-4', className)}>
-      {project.links.map((l) => (
+      {items.map((l) => (
         <li key={l.href}>
           <a
             href={l.href}
