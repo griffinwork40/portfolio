@@ -1,10 +1,8 @@
-'use client'
-import { motion, useReducedMotion } from 'framer-motion'
 import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { depth, type DepthItem } from '@/data/content'
-import { cn, staggerContainer, fadeUp, instantVisible } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
 const KIND_LABEL: Record<DepthItem['kind'], string> = {
   upstream: 'merged upstream',
@@ -18,8 +16,6 @@ const TILTS = ['tilt-a', 'tilt-b', 'tilt-c', 'tilt-d']
 const items: readonly DepthItem[] = depth.items
 
 export default function DepthSection() {
-  const prefersReduced = useReducedMotion()
-
   return (
     <section id="depth" className="section-padding px-4" aria-labelledby="depth-heading">
       <div className="max-w-6xl mx-auto">
@@ -28,15 +24,9 @@ export default function DepthSection() {
         </SectionHeading>
 
         {/* items-start so a short card doesn't stretch to match a taller sibling */}
-        <motion.ul
-          className="grid gap-6 md:grid-cols-2 items-start"
-          variants={staggerContainer}
-          initial={prefersReduced ? 'visible' : 'hidden'}
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-        >
+        <ul className="grid gap-6 md:grid-cols-2 items-start">
           {items.map((item, i) => (
-            <motion.li key={item.id} variants={prefersReduced ? instantVisible : fadeUp}>
+            <li key={item.id}>
               <Card className={cn('h-full flex flex-col gap-3', TILTS[i % TILTS.length])}>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Badge variant={item.kind === 'research' ? 'muted' : 'accent'}>{KIND_LABEL[item.kind]}</Badge>
@@ -73,9 +63,9 @@ export default function DepthSection() {
                   ))}
                 </ul>
               </Card>
-            </motion.li>
+            </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   )
