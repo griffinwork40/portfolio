@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import {
   identity,
   contact,
@@ -90,6 +92,18 @@ describe('content: schema shape', () => {
       }
     }
   })
+  it('goblin-portal has both its links and each is a valid URL', () => {
+    const goblin = projects.find((p) => p.id === 'goblin-portal')
+    expect(goblin, 'goblin-portal project').toBeDefined()
+    const links = goblin!.links ?? []
+    expect(links, 'goblin-portal link count').toHaveLength(2)
+    for (const l of links) {
+      // Parse — not just prefix-match — to catch bare "https://" with no host
+      const parsed = new URL(l.href)
+      expect(parsed.protocol, `${l.label} protocol`).toBe('https:')
+      expect(parsed.hostname.length, `${l.label} hostname`).toBeGreaterThan(0)
+    }
+  })
 })
 
 describe('content: identity / contact / site integrity', () => {
@@ -162,5 +176,46 @@ describe('content: mishaps', () => {
     expect(mishaps.items.length).toBeGreaterThan(0)
     for (const story of mishaps.items) expect(story.trim()).toBeTruthy()
     expect(mishaps.closer.trim()).toBeTruthy()
+  })
+})
+
+describe('content: MCP server projects carry category', () => {
+  it('every project whose id starts with "mcp-" has category === "mcp-server"', () => {
+    const mcpProjects = projects.filter((p) => p.id.startsWith('mcp-'))
+    expect(mcpProjects.length, 'at least one mcp- project').toBeGreaterThan(0)
+    for (const p of mcpProjects) {
+      expect(p.category, `${p.id} category`).toBe('mcp-server')
+    }
+  })
+})
+
+describe('static build: research caveats reach the page and are visible', () => {
+  // Reads the pre-built out/index.html — run `pnpm build` before this suite if
+  // the file is absent. No new runtime dependency needed.
+  const html = readFileSync(join(process.cwd(), 'out', 'index.html'), 'utf-8')
+
+  // Locate the #depth section in the static output
+  const depthStart = html.indexOf('id="depth"')
+  const depthEnd = html.indexOf('</section>', depthStart)
+  const depthHtml = html.slice(depthStart, depthEnd)
+
+  it('the #depth section is present in the built HTML', () => {
+    expect(depthStart, '#depth section').toBeGreaterThan(-1)
+  })
+
+  it('every research item caveat appears inside #depth', () => {
+    const researchItems = (depth.items as readonly DepthItem[]).filter(
+      (i) => i.kind === 'research',
+    )
+    expect(researchItems.length, 'at least one research item').toBeGreaterThan(0)
+    for (const item of researchItems) {
+      // The caveat text must appear verbatim in the section HTML
+      expect(depthHtml, `${item.id} caveat in built HTML`).toContain(item.caveat)
+    }
+  })
+
+  it('no inline opacity:0 hides content inside #depth', () => {
+    // Guard against the regression where the section shipped hidden until JS revealed it
+    expect(depthHtml).not.toMatch(/style="[^"]*opacity\s*:\s*0/)
   })
 })
