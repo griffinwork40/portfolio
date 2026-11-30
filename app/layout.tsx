@@ -178,6 +178,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "(function(){var m=window.matchMedia('(prefers-color-scheme: dark)');var apply=function(isDark){document.documentElement.classList.toggle('dark',isDark)};apply(m.matches);m.addEventListener('change',function(e){apply(e.matches)})})();",
           }}
         />
+        {/* When JavaScript is disabled the Framer Motion entrance animations never
+            run, leaving every element that starts with initial="hidden" (opacity:0)
+            permanently invisible. This noscript rule overrides all inline opacity:0
+            styles so the page is readable without JS. It has no effect when JS is
+            enabled because the motion library replaces the inline styles at runtime. */}
+        <noscript>
+          <style>{`[style*="opacity: 0"] { opacity: 1 !important; }`}</style>
+        </noscript>
         {/* rel=me completes the bidirectional IndieWeb identity link — the Threads
             profile already points rel=me back at this site. */}
         <link rel="me" href={identity.threads} />
