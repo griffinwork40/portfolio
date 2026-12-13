@@ -19,7 +19,6 @@
   --palette-highlighter: #e0b400; /* yellow highlighter */
   --palette-photo: #14140f; /* photo matte behind polaroids */
   --palette-emerald: #1a9e4a; /* darkened from #22c55e for >=3:1 contrast on paper bg */
-  --palette-emerald-bright: #4ade80;
 
   /* ── Tier 2 · Semantic tokens ───────────────────────────────────────────
      Named by ROLE, not appearance. Components and the design system below
@@ -47,51 +46,6 @@
   --color-divider-faint: color-mix(in srgb, var(--color-border) 20%, transparent); /* subtler header rule */
   --color-grid: color-mix(in srgb, var(--color-accent) 7%, transparent); /* graph-paper fine grid */
   --color-grid-strong: color-mix(in srgb, var(--color-accent) 12%, transparent); /* heavier grid */
-}
-
-/* ── Dark theme ─────────────────────────────────────────────────────────
-   Repoints Tier 2 semantic tokens only — every derived token above (marker,
-   contour, divider, grid, …) is a color-mix() that resolves var(--color-*)
-   live wherever it's used, so it retheme automatically with no extra rules.
-   Activated by adding class="dark" to <html> (darkMode: 'class' in
-   tailwind.config.ts). An inline script in app/layout.tsx toggles it to
-   match the OS/browser prefers-color-scheme — there's no manual UI toggle. */
-.dark {
-  --palette-slate: #201e1a; /* dark "paper": warm near-black */
-  --palette-slate-raised: #2a2823; /* card stock, one step lighter */
-  --palette-chalk: #f0ead9; /* ink, inverted: warm off-white */
-  --palette-chalk-dim: #a39c8c; /* faded graphite on dark paper */
-  --palette-ballpoint-bright: #79a6e8; /* blue ballpoint, lightened for contrast */
-  --palette-red-pen-bright: #e2775f; /* red pen, lightened for contrast */
-  --palette-highlighter-bright: #f0c419; /* highlighter, slightly softened */
-
-  --color-background: var(--palette-slate);
-  --color-surface: var(--palette-slate-raised);
-  --color-foreground: var(--palette-chalk);
-  --color-muted: var(--palette-chalk-dim);
-  --color-border: var(--palette-chalk);
-  --color-accent: var(--palette-ballpoint-bright);
-  --color-accent-secondary: var(--palette-red-pen-bright);
-  --color-highlight: var(--palette-highlighter-bright);
-  --color-status-available: var(--palette-emerald-bright);
-  /* K5: muted brightened to >=6:1 on surface */
-  --palette-chalk-dim: #bdb5a4;
-  /* K6: stronger grid tokens */
-  --color-grid: color-mix(in srgb, var(--color-accent) 11%, transparent);
-  --color-grid-strong: color-mix(in srgb, var(--color-accent) 18%, transparent);
-  /* K7: stronger marker */
-  --color-marker: color-mix(in srgb, var(--color-highlight) 62%, transparent);
-}
-
-/* K2: .dark .tape — higher highlight mix (~55%) */
-.dark .tape {
-  background: color-mix(in srgb, var(--color-highlight) 55%, transparent);
-}
-
-
-/* K7: text inside .marker must be foreground, not muted */
-.dark .marker {
-  color: var(--color-foreground);
 }
 
 /* Supascribe embed CSS has been moved to app/embed.css (imported from app/layout.tsx)
