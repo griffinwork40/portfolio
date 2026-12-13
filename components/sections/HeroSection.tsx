@@ -103,9 +103,6 @@ export default function HeroSection() {
               </span>
               Available for new work
             </span>
-            <span className="block rotate-[-1deg] px-4 text-center font-display text-base leading-snug text-muted sm:px-0 sm:text-lg sm:leading-none">
-              {identity.heroStat}
-            </span>
           </motion.div>
 
           <motion.p
