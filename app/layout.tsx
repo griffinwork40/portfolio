@@ -166,18 +166,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${caveat.variable} ${kalam.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${caveat.variable} ${kalam.variable}`}>
       <head>
-        {/* Sync .dark with the OS/browser color-scheme preference before paint,
-            so it applies on load and follows live changes (no manual toggle
-            exists — see .dark rules in globals.css). Runs synchronously in
-            <head>, ahead of hydration, to avoid a flash of the wrong theme. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var m=window.matchMedia('(prefers-color-scheme: dark)');var apply=function(isDark){document.documentElement.classList.toggle('dark',isDark)};apply(m.matches);m.addEventListener('change',function(e){apply(e.matches)})})();",
-          }}
-        />
         {/* When JavaScript is disabled the Framer Motion entrance animations never
             run, leaving every element that starts with initial="hidden" (opacity:0)
             permanently invisible. This noscript rule overrides all inline opacity:0
