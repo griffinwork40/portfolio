@@ -21,7 +21,6 @@ type Identity = {
   greeting: string
   hook: string
   tagline: string
-  heroStat: string
 }
 
 type About = { paragraphs: readonly string[] }
@@ -69,11 +68,6 @@ export const identity = {
   hook: "I use autonomous AI agents to build things I couldn't build alone.",
   // Voice line from his own LinkedIn post, one notch cleaner.
   tagline: "I want to find out how much one curious person with a laptop can actually do. So far, I haven't found the ceiling.",
-  // Hero proof line. A closed date window, so it stays true even if nobody refreshes it.
-  // Counts PRs merged into griffinwork40/agent-afk with a merge date of 2026-08-20..2026-11-28 UTC (2,506)
-  // and those whose head branch starts with `afk/` (2,092), the default prefix of the runtime's
-  // managed-worktree tool. It counts branches, not authorship. Measured 2026-11-28 via the GitHub pulls API.
-  heroStat: '2,092 of 2,506 agent-afk PRs merged Aug 20 to Nov 28 came from agent worktree branches',
 } as const satisfies Identity
 
 // About: first-person story. Personal details come only from what Griffin has published about
