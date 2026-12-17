@@ -446,6 +446,7 @@ export const now = {
     { text: 'building Goblin Portal (v1.27), the terminal my agents run in', link: 'https://goblinportal.app' },
     { text: 'contracting for Capital Mischief / Charlie Garcia', link: '#experience' },
     { text: 'running the goblin factory: sending agents after things out of my depth, then checking what comes back', link: '#depth' },
+    { text: 'Using the AI agents I built to study how I became capable of building them.' },
     { text: 'based in Daytona Beach, FL. remote-first' },
   ],
 } as const satisfies Now
